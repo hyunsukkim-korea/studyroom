@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울시 영업관리 지도 - Power BI 스타일</title>
+    <link rel="stylesheet" href="seoul-sales-map.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson@3"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 헤더 -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-map-marked-alt"></i> 서울시 영업관리 지도</h1>
+                <p>거래처 현황 및 매출액 시각화</p>
+            </div>
+            <div class="header-right">
+                <div class="view-controls">
+                    <button class="btn btn-outline active" onclick="switchView('overview')">
+                        <i class="fas fa-globe"></i> 전체뷰
+                    </button>
+                    <button class="btn btn-outline" onclick="switchView('detail')">
+                        <i class="fas fa-search"></i> 상세뷰
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <div class="dashboard-content">
+            <!-- 사이드바 -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-filter"></i> 필터</h3>
+                    <div class="filter-group">
+                        <label>매출액 범위</label>
+                        <div class="range-slider">
+                            <input type="range" id="salesRange" min="0" max="100" value="100">
+                            <span id="salesRangeValue">100억원</span>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>구별 필터</label>
+                        <select id="districtFilter">
+                            <option value="">전체 구</option>
+                            <option value="강남구">강남구</option>
+                            <option value="노원구">노원구</option>
+                            <option value="서초구">서초구</option>
+                            <option value="마포구">마포구</option>
+                            <option value="송파구">송파구</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-pie"></i> 통계</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalStores">2</div>
+                            <div class="stat-label">총 거래처</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalSales">60</div>
+                            <div class="stat-label">총 매출액(억원)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="avgSales">30</div>
+                            <div class="stat-label">평균 매출액(억원)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-plus"></i> 거래처 추가</h3>
+                    <div class="add-store-form">
+                        <div class="form-group">
+                            <label>거래처명</label>
+                            <input type="text" id="storeName" placeholder="거래처명 입력">
+                        </div>
+                        <div class="form-group">
+                            <label>주소</label>
+                            <input type="text" id="storeAddress" placeholder="주소 입력">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>위도</label>
+                                <input type="number" id="storeLat" step="0.00001" placeholder="위도">
+                            </div>
+                            <div class="form-group">
+                                <label>경도</label>
+                                <input type="number" id="storeLng" step="0.00001" placeholder="경도">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>매출액(억원)</label>
+                            <input type="number" id="storeSales" placeholder="매출액 입력">
+                        </div>
+                        <button class="btn btn-primary" onclick="addStore()">
+                            <i class="fas fa-plus"></i> 추가
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 메인 지도 영역 -->
+            <main class="main-content">
+                <div class="map-container">
+                    <div id="seoulMap" class="seoul-map"></div>
+                    <div class="map-legend">
+                        <div class="legend-item">
+                            <div class="legend-circle high"></div>
+                            <span>20억원 이상</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-circle low"></div>
+                            <span>20억원 미만</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 상세 정보 모달 -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">거래처 상세정보</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="modalContent">
+                    <!-- 상세 정보가 여기에 표시됩니다 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="seoul-sales-map.js"></script>
+</body>
+</html> 

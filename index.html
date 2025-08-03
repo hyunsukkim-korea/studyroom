@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일상 기록 & 영업 노하우</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-book-open"></i>
+                <span>일상 기록</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">홈</a></li>
+                <li><a href="#daily" class="nav-link">일상 기록</a></li>
+                <li><a href="#business" class="nav-link">영업 노하우</a></li>
+                <li><a href="#education" class="nav-link">교육 자료</a></li>
+                <li><a href="#books" class="nav-link">도서 추천</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 홈 섹션 -->
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>일상의 기록이 <span class="highlight">영업의 힘</span>이 됩니다</h1>
+                <p>매일의 경험과 학습을 기록하고, 이를 영업과 교육에 활용해보세요</p>
+            </div>
+        </section>
+
+        <!-- 대시보드 섹션 -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="container">
+                <h2><i class="fas fa-tachometer-alt"></i> 최근 활동</h2>
+                <div class="dashboard-grid">
+                    <!-- 최근 일상 기록 -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>최근 일상 기록</h3>
+                        </div>
+                        <div id="recent-daily" class="card-content">
+                            <div class="loading">로딩 중...</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="showSection('daily')">
+                                <i class="fas fa-plus"></i> 새 기록 작성
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 최근 영업 노하우 -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>영업 노하우</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="business-preview">
+                                <h4>고객 관계 관리</h4>
+                                <p>고객과의 만남에서 배운 점들을 기록하고 활용하는 방법</p>
+                                <div class="preview-tags">
+                                    <span class="tag">고객관리</span>
+                                    <span class="tag">영업기법</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="showSection('business')">
+                                <i class="fas fa-eye"></i> 자세히 보기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 최근 교육 자료 -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>교육 자료</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="education-preview">
+                                <h4>영업 기법</h4>
+                                <p>고객의 진짜 니즈를 파악하는 질문 기법과 관찰 방법</p>
+                                <div class="preview-tags">
+                                    <span class="tag">질문기법</span>
+                                    <span class="tag">니즈분석</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="showSection('education')">
+                                <i class="fas fa-book-open"></i> 학습하기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 최근 도서 추천 -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <i class="fas fa-book"></i>
+                            <h3>추천 도서</h3>
+                        </div>
+                        <div id="recent-books" class="card-content">
+                            <div class="loading">로딩 중...</div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-outline" onclick="showSection('books')">
+                                <i class="fas fa-plus"></i> 도서 추가
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 일상 기록 섹션 -->
+        <section id="daily" class="section">
+            <div class="container">
+                <h2><i class="fas fa-calendar-day"></i> 일상 기록</h2>
+                <div class="daily-form">
+                    <div class="form-group">
+                        <label for="date">날짜</label>
+                        <input type="date" id="date" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="title">제목</label>
+                        <input type="text" id="title" placeholder="오늘의 주제를 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label for="content">내용</label>
+                        <textarea id="content" rows="8" placeholder="오늘 있었던 일, 배운 점, 느낀 점을 자유롭게 기록하세요..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">카테고리</label>
+                        <select id="category">
+                            <option value="일상">일상</option>
+                            <option value="업무">업무</option>
+                            <option value="학습">학습</option>
+                            <option value="영업">영업</option>
+                            <option value="교육">교육</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tags">태그</label>
+                        <input type="text" id="tags" placeholder="관련 키워드를 쉼표로 구분하여 입력">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveEntry()">
+                        <i class="fas fa-save"></i> 저장하기
+                    </button>
+                </div>
+                
+                <div class="entries-list">
+                    <h3>최근 기록</h3>
+                    <div id="entries-container">
+                        <!-- 저장된 기록들이 여기에 표시됩니다 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 영업 노하우 섹션 -->
+        <section id="business" class="section">
+            <div class="container">
+                <h2><i class="fas fa-chart-line"></i> 영업 노하우</h2>
+                <div class="business-grid">
+                    <div class="business-card">
+                        <div class="card-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>고객 관계 관리</h3>
+                        <p>고객과의 만남에서 배운 점들을 기록하고 활용하는 방법</p>
+                        <button class="btn btn-outline" onclick="showBusinessDetail('crm')">자세히 보기</button>
+                    </div>
+                    <div class="business-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>목표 달성 전략</h3>
+                        <p>영업 목표를 달성하기 위한 개인적인 전략과 방법론</p>
+                        <button class="btn btn-outline" onclick="showBusinessDetail('strategy')">자세히 보기</button>
+                    </div>
+                    <div class="business-card">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>팀워크와 협업</h3>
+                        <p>동료들과의 협업에서 배운 점과 팀 성과 향상 방법</p>
+                        <button class="btn btn-outline" onclick="showBusinessDetail('teamwork')">자세히 보기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 교육 자료 섹션 -->
+        <section id="education" class="section">
+            <div class="container">
+                <h2><i class="fas fa-graduation-cap"></i> 교육 자료</h2>
+                <div class="education-content">
+                    <div class="education-sidebar">
+                        <h3>학습 카테고리</h3>
+                        <ul class="category-list">
+                            <li><a href="#" onclick="showEducationCategory('sales')">영업 기법</a></li>
+                            <li><a href="#" onclick="showEducationCategory('communication')">커뮤니케이션</a></li>
+                            <li><a href="#" onclick="showEducationCategory('leadership')">리더십</a></li>
+                            <li><a href="#" onclick="showEducationCategory('productivity')">생산성 향상</a></li>
+                            <li><a href="#" onclick="showEducationCategory('mindset')">마인드셋</a></li>
+                        </ul>
+                    </div>
+                    <div class="education-main">
+                        <div id="education-content">
+                            <h3>영업 기법</h3>
+                            <div class="learning-item">
+                                <h4>고객 니즈 파악하기</h4>
+                                <p>고객의 진짜 니즈를 파악하는 질문 기법과 관찰 방법에 대해 알아봅니다.</p>
+                                <div class="learning-tags">
+                                    <span class="tag">질문기법</span>
+                                    <span class="tag">관찰력</span>
+                                    <span class="tag">니즈분석</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 도서 추천 섹션 -->
+        <section id="books" class="section">
+            <div class="container">
+                <h2><i class="fas fa-book"></i> 도서 추천</h2>
+                
+                <!-- 도서 목록 -->
+                <div class="books-list">
+                    <h3>추천 도서 목록</h3>
+                    <div id="books-container">
+                        <!-- 저장된 도서들이 여기에 표시됩니다 -->
+                    </div>
+                </div>
+                
+                <!-- 도서 추가 폼 -->
+                <div class="book-form">
+                    <h3><i class="fas fa-plus"></i> 도서 추가</h3>
+                    <div class="form-group">
+                        <label for="bookTitle">도서 제목</label>
+                        <input type="text" id="bookTitle" placeholder="도서 제목을 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">저자</label>
+                        <input type="text" id="bookAuthor" placeholder="저자명을 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDescription">도서 설명</label>
+                        <textarea id="bookDescription" rows="4" placeholder="도서에 대한 간단한 설명을 입력하세요..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookCategory">카테고리</label>
+                        <select id="bookCategory">
+                            <option value="영업">영업</option>
+                            <option value="자기계발">자기계발</option>
+                            <option value="리더십">리더십</option>
+                            <option value="경영">경영</option>
+                            <option value="마케팅">마케팅</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookTags">태그</label>
+                        <input type="text" id="bookTags" placeholder="관련 키워드를 쉼표로 구분하여 입력">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookImage">도서 이미지</label>
+                        <input type="file" id="bookImage" accept="image/*" onchange="previewBookImage(event)">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveBook()">
+                        <i class="fas fa-save"></i> 도서 추가
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 일상 기록 & 영업 노하우. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
